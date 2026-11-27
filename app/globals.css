@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-royal: #0a369d;
+  --color-royal-deep: #072b61;
+  --color-royal-dark: #051e46;
+  --color-royal-light: #1b4ec8;
+  --color-royal-surface: #f0f4fc;
+
+  --color-emerald: #00a859;
+  --color-emerald-dark: #008c4a;
+  --color-emerald-light: #2cd483;
+  --color-emerald-soft: #e8f8f0;
+
+  --color-navy-900: #0e1b2e;
+  --color-navy-800: #1e293b;
+  --color-navy-700: #334155;
+
+  --color-ice: #f8fafd;
+  --color-hairline: #e2e8f0;
+
+  --font-sans: var(--font-plus-jakarta), var(--font-inter), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+
+  --shadow-elevated: 0 4px 16px -2px rgba(10, 54, 157, 0.06),
+    0 1px 3px rgba(14, 27, 46, 0.04);
+  --shadow-floating: 0 16px 36px -4px rgba(10, 54, 157, 0.12),
+    0 4px 12px rgba(14, 27, 46, 0.06);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-ice);
+    color: var(--color-navy-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+::selection {
+  background-color: var(--color-emerald);
+  color: #ffffff;
+}
+
+/* Blueprint microgrid pattern matching official brochures */
+.bg-microgrid {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(10, 54, 157, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 54, 157, 0.04) 1px, transparent 1px);
+}
+
+.bg-microgrid-dark {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
 }
